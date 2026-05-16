@@ -1,0 +1,80 @@
+{
+  "project": {
+    "name": "HiTech Scientific Calculator",
+    "packageName": "hitech_scientific_calculator",
+    "type": "flutter",
+    "repoRoot": ".",
+    "windowsRepoRoot": "C:\\Codes\\Codex\\scientific-calculator"
+  },
+  "flavors": {
+    "free": {
+      "appName": "HiTech Scientific Calculator",
+      "entrypoint": "lib/main_free.dart",
+      "androidApplicationId": "com.yourcompany.hitechscientificcalculator.free",
+      "adsEnabled": true,
+      "paidFeaturesEnabled": false
+    },
+    "paid": {
+      "appName": "HiTech Scientific Calculator Pro",
+      "entrypoint": "lib/main_paid.dart",
+      "androidApplicationId": "com.yourcompany.hitechscientificcalculator.pro",
+      "adsEnabled": false,
+      "paidFeaturesEnabled": true
+    }
+  },
+  "commands": {
+    "cwd": "C:\\Codes\\Codex\\scientific-calculator",
+    "setup": [
+      "cd C:\\Codes\\Codex\\scientific-calculator",
+      "npm install",
+      "flutter pub get",
+      "python -m venv venv",
+      ".\\venv\\Scripts\\python.exe -m pip install --upgrade pip",
+      ".\\venv\\Scripts\\python.exe -m pip install graphifyy code-review-graph"
+    ],
+    "verify": [
+      "cd C:\\Codes\\Codex\\scientific-calculator",
+      "flutter analyze",
+      "flutter test",
+      "npm run deps:cruise"
+    ],
+    "run": {
+      "cwd": "C:\\Codes\\Codex\\scientific-calculator",
+      "free": "flutter run --flavor free -t lib/main_free.dart",
+      "paid": "flutter run --flavor paid -t lib/main_paid.dart",
+      "freeNoFlavor": "flutter run -t lib/main_free.dart"
+    },
+    "build": {
+      "cwd": "C:\\Codes\\Codex\\scientific-calculator",
+      "androidDebugFree": "flutter build apk --debug --flavor free -t lib/main_free.dart",
+      "androidDebugPaid": "flutter build apk --debug --flavor paid -t lib/main_paid.dart",
+      "androidReleaseApkFree": "flutter build apk --release --flavor free -t lib/main_free.dart",
+      "androidReleaseApkPaid": "flutter build apk --release --flavor paid -t lib/main_paid.dart",
+      "androidReleaseFree": "flutter build appbundle --flavor free -t lib/main_free.dart --release",
+      "androidReleasePaid": "flutter build appbundle --flavor paid -t lib/main_paid.dart --release",
+      "iosReleaseFree": "flutter build ipa --flavor free -t lib/main_free.dart --release",
+      "iosReleasePaid": "flutter build ipa --flavor paid -t lib/main_paid.dart --release"
+    },
+    "graphMemory": [
+      "cd C:\\Codes\\Codex\\scientific-calculator",
+      ".\\scripts\\windows\\graphify\\graphify.ps1 update .",
+      ".\\scripts\\windows\\code-review-graph\\code-review-graph.ps1 update --repo . --skip-flows"
+    ],
+    "dependencyGraph": [
+      "cd C:\\Codes\\Codex\\scientific-calculator",
+      "npm run deps:dot",
+      "npm run deps:svg"
+    ]
+  },
+  "generatedOrLocalOnly": [
+    ".code-review-graph/",
+    "graph.dot",
+    "graph.svg",
+    "graphify-out/cache/",
+    "graphify-out/graph.json",
+    "graphify-out/graph.html",
+    "node_modules/",
+    "venv/",
+    "build/"
+  ]
+}

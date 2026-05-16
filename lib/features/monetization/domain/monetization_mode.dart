@@ -1,0 +1,1 @@
+enum MonetizationMode { adsSupported, paid }

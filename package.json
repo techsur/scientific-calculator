@@ -1,0 +1,22 @@
+{
+  "name": "scientific-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "deps:cruise": "depcruise --config .dependency-cruiser.js --output-type err .",
+    "deps:dot": "depcruise --config .dependency-cruiser.js --output-type dot . > graph.dot",
+    "deps:svg": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/windows/graphviz/render-dot.ps1 -InputPath graph.dot -OutputPath graph.svg",
+    "build:apk:free": "flutter build apk --release --flavor free -t lib/main_free.dart",
+    "build:apk:paid": "flutter build apk --release --flavor paid -t lib/main_paid.dart",
+    "build:aab:free": "flutter build appbundle --release --flavor free -t lib/main_free.dart",
+    "build:aab:paid": "flutter build appbundle --release --flavor paid -t lib/main_paid.dart",
+    "ctx": "lean-ctx -c",
+    "graphify": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/windows/graphify/graphify.ps1",
+    "graphify:build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/windows/graphify/build-initial-graph.ps1",
+    "graphviz:version": "dot -V",
+    "review:graph": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/windows/code-review-graph/code-review-graph.ps1"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^17.3.10"
+  }
+}
